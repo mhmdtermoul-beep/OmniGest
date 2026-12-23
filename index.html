@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniGest Pro v1.2 — Logiciel de gestion Travaux & Chantiers | SNC IGAM</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0A194E',
+              800: '#0F235B',
+              700: '#163075',
+            },
+            accent: {
+              blue: '#1E40AF',
+              amber: '#D97706',
+              gold: '#EAB308',
+              emerald: '#16A34A',
+            },
+            surface: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .tab-btn.active {
+      background-color: #0A194E;
+      color: #FFFFFF;
+      border-color: #0A194E;
+      box-shadow: 0 4px 12px rgba(10, 25, 78, 0.2);
+    }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-soft:hover {
+      box-shadow: 0 10px 30px rgba(10, 25, 78, 0.08);
+    }
+    .glass-nav {
+      background: rgba(10, 25, 78, 0.96);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-navy-900">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 glass-nav text-white border-b border-white/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-3 shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center text-navy-900 font-extrabold text-lg shadow">
+            OG
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-base tracking-tight block">OmniGest Pro <span class="text-xs font-semibold text-amber-400">v1.2</span></span>
+            <span class="text-[11px] text-slate-300 hidden sm:block">SNC IGAM — Travaux électriques & industriels</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+          <a href="#fonctionnalites" class="hover:text-amber-400 transition-colors" data-i18n="nav_features">Fonctionnalités</a>
+          <a href="#budget" class="hover:text-amber-400 transition-colors" data-i18n="nav_budget">Budget & Péréquation</a>
+          <a href="#caisse-facturation" class="hover:text-amber-400 transition-colors" data-i18n="nav_cash">Caisse & Facturation</a>
+          <a href="#fonctionnement" class="hover:text-amber-400 transition-colors" data-i18n="nav_workflow">Mode de fonctionnement</a>
+          <a href="#securite" class="hover:text-amber-400 transition-colors" data-i18n="nav_security">Sécurité</a>
+        </nav>
+
+        <!-- Actions: Language Switcher & CTA -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center bg-white/10 rounded-lg p-1 text-xs font-semibold" role="group" aria-label="Sélecteur de langue">
+            <button type="button" onclick="setLanguage('fr')" id="lang-fr" class="px-2.5 py-1 rounded-md bg-amber-500 text-navy-900 transition">FR</button>
+            <button type="button" onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 rounded-md text-slate-200 hover:text-white transition">EN</button>
+            <button type="button" onclick="setLanguage('ar')" id="lang-ar" class="px-2.5 py-1 rounded-md text-slate-200 hover:text-white transition">AR</button>
+          </div>
+          <a href="#essai" class="hidden sm:inline-flex items-center px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-900 font-semibold text-sm shadow transition" data-i18n="nav_cta">
+            Essai gratuit 15j
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-[#132C6E] text-white">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#EAB308 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-24 relative">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="hero_badge">OmniGest Pro v1.2 — 100 % Hors connexion · Trilingue (FR / EN / AR)</span>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6" data-i18n="hero_title">
+          Vos affaires, vos chantiers, votre caisse et vos factures : un seul logiciel, sur un seul ordinateur.
+        </h1>
+
+        <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed" data-i18n="hero_subtitle">
+          Conçu pour le secteur BTP, les travaux électriques et industriels (SNC IGAM). Remplacez les tableurs dispersés par un poste de pilotage complet, fiable et 100 % local.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+          <a href="#essai" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-base shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5" data-i18n="hero_cta_primary">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Télécharger l'essai 15 jours
+          </a>
+          <a href="#fonctionnement" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-base transition" data-i18n="hero_cta_secondary">
+            Découvrir le fonctionnement
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+        </div>
+
+        <p class="text-xs text-slate-300/90 font-mono bg-navy-900/50 inline-block px-3 py-1.5 rounded-md border border-white/10">
+          💾 <span data-i18n="hero_path_note">Tout reste dans le dossier C:\ProgramData\OmniGestPro de votre ordinateur.</span>
+        </p>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl font-extrabold text-amber-400 font-display">1</div>
+          <div class="text-sm font-bold text-white mt-1" data-i18n="kpi1_title">poste de travail</div>
+          <div class="text-xs text-slate-300 mt-1" data-i18n="kpi1_desc">aucun serveur, aucun réseau à câbler</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl font-extrabold text-amber-400 font-display">18</div>
+          <div class="text-sm font-bold text-white mt-1" data-i18n="kpi2_title">écrans prêts à l'emploi</div>
+          <div class="text-xs text-slate-300 mt-1" data-i18n="kpi2_desc">de la veille BAOSEM au journal d'audit</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl font-extrabold text-amber-400 font-display">3</div>
+          <div class="text-sm font-bold text-white mt-1" data-i18n="kpi3_title">langues</div>
+          <div class="text-xs text-slate-300 mt-1" data-i18n="kpi3_desc">français, anglais, arabe, d'un clic</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+          <div class="text-3xl font-extrabold text-emerald-400 font-display">15</div>
+          <div class="text-sm font-bold text-white mt-1" data-i18n="kpi4_title">jours d'essai gratuit</div>
+          <div class="text-xs text-slate-300 mt-1" data-i18n="kpi4_desc">le temps de l'essayer sur vos affaires</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Avant / Avec OmniGest Pro -->
+  <section class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-accent-blue bg-blue-50 px-3 py-1 rounded-full">Comparatif</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mt-3" data-i18n="compare_title">Le bureau, avant et avec OmniGest Pro</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">OmniGest Pro remplace le cahier de chantier, les tableurs et les classeurs éparpillés.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      <!-- AVANT -->
+      <div class="rounded-2xl bg-white border border-rose-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-xl">✕</div>
+          <h3 class="font-display text-xl font-bold text-slate-900">AVANT</h3>
+        </div>
+        <ul class="space-y-4 text-slate-700 text-sm sm:text-base">
+          <li class="flex items-start gap-3">
+            <span class="text-rose-500 font-bold mt-0.5">•</span>
+            <span>Un cahier de chantier et trois tableurs Excel.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-rose-500 font-bold mt-0.5">•</span>
+            <span>Les montants se ressaisissent d'un fichier à l'autre.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-rose-500 font-bold mt-0.5">•</span>
+            <span>Personne ne sait ce qui a été payé la semaine dernière.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-rose-500 font-bold mt-0.5">•</span>
+            <span>Les relances clients vivent dans une boîte mail.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- AVEC OMNIGEST PRO -->
+      <div class="rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-white p-6 sm:p-8 shadow-xl border border-navy-700">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xl border border-emerald-400/30">✓</div>
+          <h3 class="font-display text-xl font-bold">AVEC OMNIGEST PRO</h3>
+        </div>
+        <ul class="space-y-4 text-slate-100 text-sm sm:text-base">
+          <li class="flex items-start gap-3">
+            <span class="text-emerald-400 font-bold mt-0.5">•</span>
+            <span>Une seule fenêtre sur votre poste, sans serveur.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-emerald-400 font-bold mt-0.5">•</span>
+            <span>La caisse alimente le budget toute seule.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-emerald-400 font-bold mt-0.5">•</span>
+            <span>Le facturé, l'encaissé et le reste à encaisser sont affichés.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-emerald-400 font-bold mt-0.5">•</span>
+            <span>Le journal d'audit dit qui a changé quoi.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Les trois carnets dans un seul logiciel -->
+  <section id="fonctionnalites" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-full">Architecture modulaire</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mt-3" data-i18n="notebooks_title">Trois carnets dans un seul logiciel</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">Tout est relié, filtrable et exportable sans jamais repasser d'un fichier à un autre.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Le chantier -->
+        <div class="card-soft rounded-2xl p-6 border-t-4 border-t-navy-900">
+          <div class="w-12 h-12 rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-4">Le chantier</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-navy-900"></span>Affaires et fiches détaillées</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-navy-900"></span>Budget et planning par affaire</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-navy-900"></span>Réalisation et avancement</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-navy-900"></span>Veille des avis BAOSEM</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-navy-900"></span>Modèles de budget réutilisables</li>
+          </ul>
+        </div>
+
+        <!-- L'argent -->
+        <div class="card-soft rounded-2xl p-6 border-t-4 border-t-emerald-600">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-4">L'argent</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Caisse de chantier et transferts</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Facturation client et situations</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Règlements reçus et relances</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Réserve pour aléas & péréquation budgétaire</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Bibliothèque de prix</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>Trésorerie vue par affaire</li>
+          </ul>
+        </div>
+
+        <!-- Les papiers -->
+        <div class="card-soft rounded-2xl p-6 border-t-4 border-t-amber-500">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-navy-900 mb-4">Les papiers</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Clients, fournisseurs, partenaires</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Rapports et statistiques</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Export Excel partout (.xlsx)</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Journal d'audit complet</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Corbeille avec restauration 30 jours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Le Budget d'une affaire en 7 onglets & Module Péréquation -->
+  <section id="budget" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-accent-blue bg-blue-50 px-3 py-1 rounded-full">Cœur du pilotage</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mt-3" data-i18n="budget_title">Le budget d'une affaire, en 7 onglets</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">Vous gardez votre classeur Excel : le logiciel l'importe après relecture, et le réexporte au format d'origine.</p>
+    </div>
+
+    <!-- Interactive 7-Tab Bar -->
+    <div class="flex flex-wrap gap-2 justify-center mb-6" id="budget-tabs">
+      <button type="button" onclick="selectTab(0)" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">1. Synthèse</button>
+      <button type="button" onclick="selectTab(1)" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">2. Lignes de charges</button>
+      <button type="button" onclick="selectTab(2)" class="tab-btn active px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">3. Suivi d'exécution</button>
+      <button type="button" onclick="selectTab(3)" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">4. Données d'entrée</button>
+      <button type="button" onclick="selectTab(4)" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">5. Planning de réalisation</button>
+      <button type="button" onclick="selectTab(5)" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">6. Trésorerie</button>
+      <button type="button" onclick="selectTab(6)" class="tab-btn px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">7. Réserve & péréquation</button>
+    </div>
+
+    <!-- Tab Content Panel -->
+    <div id="tab-content" class="card-soft rounded-2xl p-6 sm:p-8 mb-12 border-l-4 border-l-navy-900">
+      <!-- Filled by JS -->
+    </div>
+
+    <!-- Highlight: "Rappeler les réels" -->
+    <div class="rounded-2xl bg-gradient-to-r from-navy-900 to-accent-blue text-white p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-14 shadow-lg">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+          <span>⚡ Automatisation sans ressaisie</span>
+        </div>
+        <h3 class="font-display text-xl sm:text-2xl font-bold">Le bouton « Rappeler les réels »</h3>
+        <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-2xl">
+          En un clic, l'écran va chercher les dépenses de la <strong>caisse de chantier</strong>, les <strong>règlements clients</strong> reçus et l'avancement des <strong>phases du planning</strong>. Les cases saisies à la main ne sont <strong>jamais écrasées</strong>.
+        </p>
+      </div>
+      <div class="shrink-0 grid grid-cols-2 gap-3 text-center w-full lg:w-auto">
+        <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+          <div class="text-lg font-extrabold text-amber-400">929 400 DA</div>
+          <div class="text-[11px] text-slate-200">dépenses caisse rattrapées</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+          <div class="text-lg font-extrabold text-emerald-400">2 000 000 DA</div>
+          <div class="text-[11px] text-slate-200">reçus du client</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focus: Module Réserve & Péréquation + Demo Table -->
+    <div class="card-soft rounded-2xl overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-200 bg-slate-50/70">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Module en option · 7e onglet du budget</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900 mt-2">Ce que le contrat impose à chaque poste (Réserve & péréquation)</h3>
+          </div>
+          <span class="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-lg">Données de démonstration · Marché : 40 000 000,00 DA</span>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base mt-3 max-w-4xl">
+          Un poste sous-doté par le bordereau n'est pas une faute de gestion : le logiciel le prouve chiffres en main. Il compare la <strong>part du contrat</strong> contre la <strong>part réellement coûtée</strong>, isole le déficit imputable au contrat (à porter en avenant) et ventile le reste via la réserve pour aléas — sans jamais modifier le total du marché ni la marge.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-4">Rubrique</th>
+              <th class="py-3.5 px-4 text-right">Part du contrat</th>
+              <th class="py-3.5 px-4 text-right">Part coûts réels</th>
+              <th class="py-3.5 px-4 text-center">Écart</th>
+              <th class="py-3.5 px-4 text-right">Ce que le marché laisse</th>
+              <th class="py-3.5 px-4 text-right">Déficit contrat</th>
+              <th class="py-3.5 px-4 text-center">Lecture</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-bold text-navy-900">DER <span class="font-normal text-xs text-slate-500 block">Déroulage</span></td>
+              <td class="py-3 px-4 text-right tabular-nums">25,00 %</td>
+              <td class="py-3 px-4 text-right tabular-nums">31,06 %</td>
+              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold text-xs">+6,06 pt</span></td>
+              <td class="py-3 px-4 text-right tabular-nums font-medium">0,00</td>
+              <td class="py-3 px-4 text-right tabular-nums">—</td>
+              <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">le contrat sous-dote</span></td>
+            </tr>
+            <tr class="bg-amber-50/40 hover:bg-amber-50/70">
+              <td class="py-3 px-4 font-bold text-navy-900">ETU <span class="font-normal text-xs text-slate-500 block">Études</span></td>
+              <td class="py-3 px-4 text-right tabular-nums">3,00 %</td>
+              <td class="py-3 px-4 text-right tabular-nums">8,70 %</td>
+              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold text-xs">+5,70 pt</span></td>
+              <td class="py-3 px-4 text-right tabular-nums font-semibold text-rose-700">-1 600 000,00</td>
+              <td class="py-3 px-4 text-right tabular-nums"><span class="px-2 py-0.5 rounded bg-rose-200/70 text-rose-800 font-bold text-xs">1 600 000,00</span></td>
+              <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">le contrat sous-dote</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-bold text-navy-900">EXC <span class="font-normal text-xs text-slate-500 block">Logistique</span></td>
+              <td class="py-3 px-4 text-right tabular-nums">22,00 %</td>
+              <td class="py-3 px-4 text-right tabular-nums">21,74 %</td>
+              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold text-xs">-0,26 pt</span></td>
+              <td class="py-3 px-4 text-right tabular-nums font-medium">1 800 000,00</td>
+              <td class="py-3 px-4 text-right tabular-nums">—</td>
+              <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">conforme au marché</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-bold text-navy-900">GC <span class="font-normal text-xs text-slate-500 block">Génie civil</span></td>
+              <td class="py-3 px-4 text-right tabular-nums">12,00 %</td>
+              <td class="py-3 px-4 text-right tabular-nums">4,35 %</td>
+              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold text-xs">-7,65 pt</span></td>
+              <td class="py-3 px-4 text-right tabular-nums font-medium">3 400 000,00</td>
+              <td class="py-3 px-4 text-right tabular-nums">—</td>
+              <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">le contrat sur-dote</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-bold text-navy-900">INS <span class="font-normal text-xs text-slate-500 block">Logistique</span></td>
+              <td class="py-3 px-4 text-right tabular-nums">20,00 %</td>
+              <td class="py-3 px-4 text-right tabular-nums">4,66 %</td>
+              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold text-xs">-15,34 pt</span></td>
+              <td class="py-3 px-4 text-right tabular-nums font-medium">6 500 000,00</td>
+              <td class="py-3 px-4 text-right tabular-nums">—</td>
+              <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">le contrat sur-dote</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-bold text-navy-900">MON <span class="font-normal text-xs text-slate-500 block">Montage</span></td>
+              <td class="py-3 px-4 text-right tabular-nums">18,00 %</td>
+              <td class="py-3 px-4 text-right tabular-nums">29,50 %</td>
+              <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold text-xs">+11,50 pt</span></td>
+              <td class="py-3 px-4 text-right tabular-nums font-semibold text-rose-700">-2 300 000,00</td>
+              <td class="py-3 px-4 text-right tabular-nums">—</td>
+              <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">le contrat sous-dote</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p-4 sm:p-6 bg-slate-50 border-t border-slate-200 text-xs sm:text-sm text-slate-700 flex flex-col sm:flex-row justify-between gap-2">
+        <span><strong>Somme des parts :</strong> 40 000 000,00 DA · <strong>Coûts réels :</strong> 32 200 000,00 DA · <strong>Marge :</strong> 7 800 000,00 DA (inchangée).</span>
+        <span class="text-rose-700 font-semibold">1 600 000,00 DA à porter en avenant.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Caisse de chantier & Facturation client -->
+  <section id="caisse-facturation" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Caisse de chantier -->
+        <div class="card-soft rounded-2xl p-6 sm:p-8 border-t-4 border-t-navy-900">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display text-2xl font-bold text-navy-900">Caisse de chantier</h3>
+            <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">Précision Decimal</span>
+          </div>
+          <p class="text-slate-600 text-sm mb-6">Caisse centrale et caisses des chantiers : ce qui entre, ce qui sort, ce qui reste.</p>
+          <ul class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Le solde s'additionne en <strong>Decimal, au centime près</strong>, à chaque écriture.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Un <strong>transfert interne</strong> n'est jamais compté comme une dépense (double écriture simultanée).</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Une <strong>avance payée en espèces</strong> à un collaborateur reste liée à son écriture de caisse.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>Chaque sortie rattachée à une affaire est automatiquement récupérée par le budget.</span></li>
+          </ul>
+          <div class="grid grid-cols-3 gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200 text-center">
+            <div><div class="text-[11px] uppercase text-slate-500 font-semibold">En caisse</div><div class="text-sm sm:text-base font-extrabold text-navy-900">7 703 450 DA</div></div>
+            <div><div class="text-[11px] uppercase text-slate-500 font-semibold">Entrées</div><div class="text-sm sm:text-base font-extrabold text-emerald-600">3 750 000 DA</div></div>
+            <div><div class="text-[11px] uppercase text-slate-500 font-semibold">Sorties</div><div class="text-sm sm:text-base font-extrabold text-rose-600">1 246 550 DA</div></div>
+          </div>
+        </div>
+
+        <!-- Facturation client -->
+        <div class="card-soft rounded-2xl p-6 sm:p-8 border-t-4 border-t-amber-500">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display text-2xl font-bold text-navy-900">Facturation client</h3>
+            <span class="text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Balance âgée</span>
+          </div>
+          <p class="text-slate-600 text-sm mb-6">Facturer, encaisser, relancer — avec une vue claire de toutes vos créances.</p>
+          <ul class="space-y-3 text-sm text-slate-700 mb-6">
+            <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">✓</span><span>Situations de travaux, factures définitives, avoirs et retenues créés depuis l'affaire.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">✓</span><span>Impression prête à envoyer, en <strong>français ou en anglais</strong>.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">✓</span><span><strong>Balance âgée</strong> par ancienneté : à échoir, 0–30j, 31–60j, 61–90j, plus de 90 jours.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">✓</span><span>Suivi des relances et isolation des factures annulées ou en litige.</span></li>
+          </ul>
+          <div class="grid grid-cols-3 gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200 text-center">
+            <div><div class="text-[11px] uppercase text-slate-500 font-semibold">Facturé</div><div class="text-sm sm:text-base font-extrabold text-navy-900">6 390 300 DA</div></div>
+            <div><div class="text-[11px] uppercase text-slate-500 font-semibold">Encaissé (90%)</div><div class="text-sm sm:text-base font-extrabold text-emerald-600">5 748 500 DA</div></div>
+            <div><div class="text-[11px] uppercase text-slate-500 font-semibold">Reste dû</div><div class="text-sm sm:text-base font-extrabold text-amber-600">856 000 DA</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Veille BAOSEM & Fiche d'affaire unifiée (+ Assistant IA local) -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-accent-blue bg-blue-50 px-3 py-1 rounded-full">Productivité & IA locale</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mt-3">Trouver des affaires, retrouver une affaire</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-soft rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-4">🔍</div>
+        <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Veille BAOSEM</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Repérez les appels d'offres intéressants et soumettez-les en un clic. La direction approuve ou refuse l'achat du cahier des charges ; tout le personnel voit les décisions et dates limites.
+        </p>
+      </div>
+
+      <div class="card-soft rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-lg bg-blue-100 text-accent-blue flex items-center justify-center font-bold mb-4">📁</div>
+        <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Fiche d'affaire unifiée (Ctrl + K)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Budget, facturation, rapport PDF et export Excel depuis le même écran. La recherche rapide <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-xs font-mono">Ctrl + K</kbd> retrouve instantanément une affaire, un client ou une facture.
+        </p>
+      </div>
+
+      <div class="card-soft rounded-2xl p-6 border border-blue-200 bg-blue-50/30">
+        <div class="w-10 h-10 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center font-bold mb-4">🤖</div>
+        <h3 class="font-display text-lg font-bold text-navy-900 mb-2">Assistant IA hors ligne (Ollama)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Intégré directement dans la fiche affaire pour analyser le dossier, vérifier le chiffrage et identifier les actions prioritaires — <strong>100 % en local via Ollama</strong>, sans envoyer vos données sur Internet.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Mode de fonctionnement — Première journée & Semaine -->
+  <section id="fonctionnement" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Prise en main rapide</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mt-3" data-i18n="workflow_title">Votre première journée avec OmniGest Pro</h2>
+      </div>
+
+      <!-- 5-Step Horizontal Timeline -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-14">
+        <div class="relative bg-surface rounded-2xl p-5 border border-slate-200">
+          <div class="w-9 h-9 rounded-full bg-navy-900 text-white font-bold flex items-center justify-center text-sm mb-3">1</div>
+          <h4 class="font-display font-bold text-navy-900 text-base">Ouvrir l'icône</h4>
+          <p class="text-xs text-slate-600 mt-1">du Bureau, avec le mot de passe du poste</p>
+        </div>
+        <div class="relative bg-surface rounded-2xl p-5 border border-slate-200">
+          <div class="w-9 h-9 rounded-full bg-navy-900 text-white font-bold flex items-center justify-center text-sm mb-3">2</div>
+          <h4 class="font-display font-bold text-navy-900 text-base">Créer l'affaire</h4>
+          <p class="text-xs text-slate-600 mt-1">référence, client, montant et procédure</p>
+        </div>
+        <div class="relative bg-surface rounded-2xl p-5 border border-slate-200">
+          <div class="w-9 h-9 rounded-full bg-navy-900 text-white font-bold flex items-center justify-center text-sm mb-3">3</div>
+          <h4 class="font-display font-bold text-navy-900 text-base">Remplir le budget</h4>
+          <p class="text-xs text-slate-600 mt-1">depuis un modèle ou votre classeur Excel</p>
+        </div>
+        <div class="relative bg-surface rounded-2xl p-5 border border-slate-200">
+          <div class="w-9 h-9 rounded-full bg-navy-900 text-white font-bold flex items-center justify-center text-sm mb-3">4</div>
+          <h4 class="font-display font-bold text-navy-900 text-base">Saisir la caisse</h4>
+          <p class="text-xs text-slate-600 mt-1">les dépenses du chantier, au jour le jour</p>
+        </div>
+        <div class="relative bg-amber-50 rounded-2xl p-5 border border-amber-200">
+          <div class="w-9 h-9 rounded-full bg-amber-500 text-navy-900 font-bold flex items-center justify-center text-sm mb-3">5</div>
+          <h4 class="font-display font-bold text-navy-900 text-base">Rappeler les réels</h4>
+          <p class="text-xs text-slate-700 mt-1">prévu / réel s'affiche, export Excel prêt</p>
+        </div>
+      </div>
+
+      <!-- Rythme de la semaine -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl p-6 bg-navy-900 text-white">
+          <div class="text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">Le matin</div>
+          <h4 class="font-display font-bold text-lg mb-2">Notifications & échéances</h4>
+          <p class="text-sm text-slate-300">Visualisez directement les échéances des 30 prochains jours et les cahiers des charges à acheter sur le tableau de bord.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-navy-800 text-white">
+          <div class="text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">En réunion</div>
+          <h4 class="font-display font-bold text-lg mb-2">Rapports & Stats</h4>
+          <p class="text-sm text-slate-300">Un seul export Excel (.xlsx) à projeter, toujours à jour, sans avoir ressaisi quoi que ce soit.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-navy-900 text-white">
+          <div class="text-emerald-400 text-xs font-bold uppercase tracking-wider mb-1">À la fin du mois</div>
+          <h4 class="font-display font-bold text-lg mb-2">Trésorerie de l'affaire</h4>
+          <p class="text-sm text-slate-300">Consultez en un coup d'œil ce qui est facturé, encaissé et ce qui reste à encaisser par marché.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Sécurité & Confidentialité -->
+  <section id="securite" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-navy-900 bg-slate-200 px-3 py-1 rounded-full">100 % Souverain & Local</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mt-3" data-i18n="security_title">Un poste, un compte, une fiche de récupération</h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base">Les données du poste ne quittent jamais votre ordinateur.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card-soft rounded-2xl p-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-navy-900 text-white flex items-center justify-center mb-4">🔐</div>
+        <h3 class="font-display font-bold text-navy-900 mb-2">Accès protégé</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Identifiant et mot de passe à l'ouverture, modifiables à tout moment dans Paramètres.</p>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mb-4">⏱️</div>
+        <h3 class="font-display font-bold text-navy-900 mb-2">Verrou automatique</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">La fenêtre se ferme seule après 15 minutes sans geste, même si le poste reste allumé.</p>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-blue-100 text-accent-blue flex items-center justify-center mb-4">📄</div>
+        <h3 class="font-display font-bold text-navy-900 mb-2">Fiche de récupération</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Mot de passe oublié ? Réinitialisez-le avec la fiche imprimée, à ranger hors du bureau.</p>
+      </div>
+      <div class="card-soft rounded-2xl p-6 text-center">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">📋</div>
+        <h3 class="font-display font-bold text-navy-900 mb-2">Journal d'audit</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Qui a changé quoi, et à quelle heure : tout reste consultable en cas de doute.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Bandeau Essai 15 jours & Formulaire -->
+  <section id="essai" class="py-16 bg-gradient-to-br from-navy-900 via-navy-800 to-[#0F2A6B] text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">15 jours pour l'essayer</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold" data-i18n="trial_title">Demandez votre version d'essai OmniGest Pro v1.2</h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base">Installez-le sur votre poste et testez-le sur vos propres affaires pendant 15 jours, sans engagement.</p>
+      </div>
+
+      <form id="trial-form" action="https://formsubmit.co/ajax/omnigest.pro@outlook.fr" method="POST" class="bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-2xl">
+        <input type="hidden" name="_subject" value="Nouvelle demande d'essai OmniGest Pro" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="company" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_company_label">Entreprise / Raison sociale *</label>
+            <input type="text" id="company" name="Entreprise" required placeholder="Ex: SNC IGAM" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-900 text-sm" />
+          </div>
+          <div>
+            <label for="fullname" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_name_label">Nom & Prénom *</label>
+            <input type="text" id="fullname" name="Nom_Complet" required placeholder="Votre nom complet" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-900 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label for="email" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_email_label">Email professionnel *</label>
+            <input type="email" id="email" name="Email_Client" required placeholder="Votre adresse email" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-900 text-sm" />
+          </div>
+          <div>
+            <label for="phone" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_phone_label">Téléphone</label>
+            <input type="tel" id="phone" name="Telephone" placeholder="+213 ..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-900 text-sm" />
+          </div>
+        </div>
+        <button type="submit" id="trial-submit-btn" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-base shadow-lg transition disabled:opacity-60 disabled:cursor-not-allowed" data-i18n="form_submit_btn">
+          Recevoir la version d'essai 15 jours
+        </button>
+
+        <div id="form-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm text-center font-medium" data-i18n="form_success_msg">
+          ✓ Merci ! Votre demande d'essai gratuit pour OmniGest Pro v1.2 a bien été envoyée. Nous vous recontacterons rapidement.
+        </div>
+        <div id="form-error" class="hidden mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm text-center font-medium" data-i18n="form_error_msg">
+          ✕ Une erreur est survenue lors de l'envoi. Veuillez vérifier votre connexion et réessayer.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-900 text-slate-400 py-8 border-t border-white/10 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-semibold text-white">OmniGest Pro — version 1.2 · <span class="text-amber-400 font-normal">SNC IGAM — Travaux électriques et industriels</span></div>
+      <div class="text-xs text-slate-400">Écrans de démonstration, données fictives · 100 % Hors connexion</div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Data for the 7 interactive budget tabs
+    const budgetTabs = [
+      {
+        title: "1. Synthèse",
+        desc: "Vue consolidée de l'affaire en un coup d'œil : montant du marché, budget prévu, coûts réels engagés, marge nette estimée et état d'avancement global."
+      },
+      {
+        title: "2. Lignes de charges",
+        desc: "Détail complet des rubriques de coûts (déroulage, études, logistique, génie civil, montage). Importation directe depuis votre classeur Excel avec relecture avant validation."
+      },
+      {
+        title: "3. Suivi d'exécution",
+        desc: "Comparaison prévu / réel aux jalons de pondération. Cliquez sur « Rappeler les réels » pour récupérer automatiquement les dépenses de caisse, règlements clients et phases du planning sans écraser la saisie manuelle."
+      },
+      {
+        title: "4. Données d'entrée",
+        desc: "Paramètres de référence du marché : prix du bordereau, délais, taux de TVA, tarifs horaires de main-d'œuvre (salaires et charges compris)."
+      },
+      {
+        title: "5. Planning de réalisation",
+        desc: "Suivi phase par phase de l'avancement physique du chantier. Réexportable à tout moment au format Excel (.xlsx) d'origine."
+      },
+      {
+        title: "6. Trésorerie",
+        desc: "Position financière propre à l'affaire : facturé, encaissé, reste à encaisser et sorties de caisse rattachées au chantier."
+      },
+      {
+        title: "7. Réserve & péréquation (Module optionnel)",
+        desc: "Analyse l'écart entre la part contractuelle et la part réellement coûtée par poste. Isole le déficit imputable au contrat (à porter en avenant) et ventile les dépassements sur la réserve ALEA sans jamais modifier la marge."
+      }
+    ];
+
+    function selectTab(index) {
+      const buttons = document.querySelectorAll('#budget-tabs .tab-btn');
+      buttons.forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      const tab = budgetTabs[index];
+      document.getElementById('tab-content').innerHTML = `
+        <h4 class="font-display text-lg sm:text-xl font-bold text-navy-900 mb-2">${tab.title}</h4>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${tab.desc}</p>
+      `;
+    }
+
+    // Initialize default tab (Suivi d'exécution)
+    selectTab(2);
+
+    // Language Switcher (FR / EN / AR with RTL support)
+    const i18n = {
+      fr: {
+        nav_features: "Fonctionnalités",
+        nav_budget: "Budget & Péréquation",
+        nav_cash: "Caisse & Facturation",
+        nav_workflow: "Mode de fonctionnement",
+        nav_security: "Sécurité",
+        nav_cta: "Essai gratuit 15j",
+        hero_badge: "OmniGest Pro v1.2 — 100 % Hors connexion · Trilingue (FR / EN / AR)",
+        hero_title: "Vos affaires, vos chantiers, votre caisse et vos factures : un seul logiciel, sur un seul ordinateur.",
+        hero_subtitle: "Conçu pour le secteur BTP, les travaux électriques et industriels (SNC IGAM). Remplacez les tableurs dispersés par un poste de pilotage complet, fiable et 100 % local.",
+        hero_cta_primary: "Télécharger l'essai 15 jours",
+        hero_cta_secondary: "Découvrir le fonctionnement",
+        hero_path_note: "Tout reste dans le dossier C:\\ProgramData\\OmniGestPro de votre ordinateur.",
+        compare_title: "Le bureau, avant et avec OmniGest Pro",
+        notebooks_title: "Trois carnets dans un seul logiciel",
+        budget_title: "Le budget d'une affaire, en 7 onglets",
+        workflow_title: "Votre première journée avec OmniGest Pro",
+        security_title: "Un poste, un compte, une fiche de récupération",
+        trial_title: "Demandez votre version d'essai OmniGest Pro v1.2",
+        form_company_label: "Entreprise / Raison sociale *",
+        form_name_label: "Nom & Prénom *",
+        form_email_label: "Email professionnel *",
+        form_phone_label: "Téléphone",
+        form_submit_btn: "Recevoir la version d'essai 15 jours",
+        form_sending_btn: "Envoi en cours...",
+        form_success_msg: "✓ Merci ! Votre demande d'essai gratuit pour OmniGest Pro v1.2 a bien été envoyée. Nous vous recontacterons rapidement.",
+        form_error_msg: "✕ Une erreur est survenue lors de l'envoi. Veuillez vérifier votre connexion et réessayer."
+      },
+      en: {
+        nav_features: "Features",
+        nav_budget: "Budget & Equalization",
+        nav_cash: "Cash & Invoicing",
+        nav_workflow: "How it works",
+        nav_security: "Security",
+        nav_cta: "15-day Free Trial",
+        hero_badge: "OmniGest Pro v1.2 — 100% Offline · Trilingual (FR / EN / AR)",
+        hero_title: "Your projects, sites, cash register, and invoices: one software, on one computer.",
+        hero_subtitle: "Built for construction, electrical, and industrial works (SNC IGAM). Replace scattered spreadsheets with a complete, reliable, 100% local workstation.",
+        hero_cta_primary: "Download 15-day trial",
+        hero_cta_secondary: "See how it works",
+        hero_path_note: "Everything stays inside C:\\ProgramData\\OmniGestPro on your computer.",
+        compare_title: "The office, before and with OmniGest Pro",
+        notebooks_title: "Three workbooks in a single software",
+        budget_title: "A project budget, in 7 tabs",
+        workflow_title: "Your first day with OmniGest Pro",
+        security_title: "One workstation, one account, one recovery sheet",
+        trial_title: "Request your OmniGest Pro v1.2 free trial",
+        form_company_label: "Company Name *",
+        form_name_label: "Full Name *",
+        form_email_label: "Work Email *",
+        form_phone_label: "Phone Number",
+        form_submit_btn: "Get the 15-day free trial",
+        form_sending_btn: "Sending...",
+        form_success_msg: "✓ Thank you! Your free trial request for OmniGest Pro v1.2 has been sent. We will get back to you shortly.",
+        form_error_msg: "✕ An error occurred while sending your request. Please check your connection and try again."
+      },
+      ar: {
+        nav_features: "المميزات",
+        nav_budget: "الميزانية والمقاصة",
+        nav_cash: "الصندوق والفوترة",
+        nav_workflow: "طريقة العمل",
+        nav_security: "الأمان",
+        nav_cta: "تجربة مجانية 15 يوماً",
+        hero_badge: "OmniGest Pro v1.2 — يعمل 100% بدون إنترنت · ثلاثي اللغات (FR / EN / AR)",
+        hero_title: "مشاريعك، أوراشك، صندوقك وفواتيرك: برنامج واحد، على حاسوب واحد.",
+        hero_subtitle: "مصمم لقطاع البناء والأشغال الكهربائية والصناعية (SNC IGAM). استبدل الجداول المتفرقة بنظام قيادة متكامل وموثوق ومحلي بالكامل.",
+        hero_cta_primary: "تحميل النسخة التجريبية (15 يوماً)",
+        hero_cta_secondary: "اكتشف طريقة العمل",
+        hero_path_note: "كل البيانات تبقى داخل المجلد C:\\ProgramData\\OmniGestPro على حاسوبك.",
+        compare_title: "المكتب، قبل ومع OmniGest Pro",
+        notebooks_title: "ثلاثة سجلات في برنامج واحد",
+        budget_title: "ميزانية المشروع في 7 تبويبات",
+        workflow_title: "يومك الأول مع OmniGest Pro",
+        security_title: "حاسوب واحد، حساب واحد، ورقة استرجاع واحدة",
+        trial_title: "اطلب نسختك التجريبية من OmniGest Pro v1.2",
+        form_company_label: "الشركة / المؤسسة *",
+        form_name_label: "الاسم الكامل *",
+        form_email_label: "البريد الإلكتروني المهني *",
+        form_phone_label: "رقم الهاتف",
+        form_submit_btn: "الحصول على النسخة التجريبية (15 يوماً)",
+        form_sending_btn: "جارٍ الإرسال...",
+        form_success_msg: "✓ شكراً لك! تم إرسال طلبك للحصول على النسخة التجريبية من OmniGest Pro v1.2 بنجاح. سنتواصل معك قريباً.",
+        form_error_msg: "✕ حدث خطأ أثناء إرسال الطلب. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى."
+      }
+    };
+
+    let currentLang = 'fr';
+
+    function setLanguage(lang) {
+      const dict = i18n[lang];
+      if (!dict) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      ['fr', 'en', 'ar'].forEach(code => {
+        const btn = document.getElementById('lang-' + code);
+        if (code === lang) {
+          btn.className = 'px-2.5 py-1 rounded-md bg-amber-500 text-navy-900 transition';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-md text-slate-200 hover:text-white transition';
+        }
+      });
+    }
+
+    document.getElementById('trial-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = this;
+      const submitBtn = document.getElementById('trial-submit-btn');
+      const successBox = document.getElementById('form-success');
+      const errorBox = document.getElementById('form-error');
+      const dict = i18n[currentLang] || i18n.fr;
+
+      successBox.classList.add('hidden');
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.form_sending_btn;
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: new FormData(form)
+        });
+
+        if (response.ok) {
+          successBox.classList.remove('hidden');
+          form.reset();
+        } else {
+          errorBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = dict.form_submit_btn;
+      }
+    });
+  </script>
+</body>
+</html>
